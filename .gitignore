@@ -31,3 +31,11 @@ research/__pycache__/
 
 # temporary debug/probe scripts from agent runs
 scripts-tools/
+
+# Tencent Cloud EdgeOne
+.env
+.edgeone/*
+.tef_dist/*
+
+# Cloudflare Pages deploy output (uploaded via wrangler; source of truth is repo root + src)
+dist-web/
