@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "main": "desktop/main.cjs",
-  "description": "Tales of Grey Harbour — an original Cthulhu-themed card game with deterministic engine, heuristic AI, six investigators and a lockstep multiplayer framework.",
+  "description": "Tales of Grey Harbour — an original Cthulhu-themed card game with deterministic engine, heuristic AI, seven investigators and a lockstep multiplayer framework.",
   "scripts": {
     "start": "node server.mjs",
     "desktop": "electron .",
