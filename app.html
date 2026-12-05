@@ -33,13 +33,43 @@
   </script>
 </head>
 <body>
-  <div class="gh2-app" id="app"></div>
+  <div class="gh2-app" id="app">
+    <div id="gh-boot" class="gh-boot" aria-live="polite">
+      <span class="gh-boot__mark">☠</span>
+      <span class="gh-boot__text">正在点燃灯火…</span>
+    </div>
+  </div>
+
+  <style>
+    .gh-boot {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      color: var(--gh2-silver-dim);
+      font-family: var(--gh2-font-ui);
+      letter-spacing: 2px;
+    }
+
+    .gh-boot__mark {
+      font-size: 28px;
+      color: var(--gh2-lamp);
+      text-shadow: var(--gh2-glow-lamp);
+    }
+
+    .gh-boot__text {
+      font-size: 14px;
+    }
+  </style>
 
   <script type="module">
     import { createAppShell } from './src/ui-v2/menu/app-shell.mjs';
 
     try {
       const app = createAppShell({ root: document.getElementById('app') });
+      document.getElementById('gh-boot')?.remove();
       window.__greyharborApp = app;
     } catch (error) {
       document.getElementById('app').innerHTML =
