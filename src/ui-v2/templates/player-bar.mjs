@@ -27,16 +27,18 @@ export function renderPlayerBar(player, options = {}) {
   const nightWins = Math.max(0, safeInt(data.nightWins, 0));
   const current = opts.current === true;
   const passed = opts.passed === true;
+  const first = opts.first === true;
   const leaderName = data.leader
     ? (data.leader.nameZh || data.leader.name || '')
     : '';
 
-  return `<div class="gh2-player-bar${current ? ' is-current' : ''}${passed ? ' is-passed' : ''}" data-player="${escapeHtml(safeInt(data.id, 0))}">
+  return `<div class="gh2-player-bar${current ? ' is-current' : ''}${passed ? ' is-passed' : ''}${first ? ' is-first' : ''}" data-player="${escapeHtml(safeInt(data.id, 0))}">
     <div class="gh2-player-bar__identity">
       <span class="gh2-player-bar__role">${escapeHtml(role)}</span>
       <span class="gh2-player-bar__name">${escapeHtml(name)}</span>
       <span class="gh2-player-bar__faction gh2-faction--${escapeHtml(faction)}">${escapeHtml(factionText)}</span>
       ${leaderName ? `<span class="gh2-player-bar__leader">${icon('crown')}${escapeHtml(leaderName)}</span>` : ''}
+      ${first ? '<span class="gh2-player-bar__first" title="本夜先手">先手席</span>' : ''}
       ${passed ? '<span class="gh2-player-bar__pass">已过牌</span>' : ''}
     </div>
     <div class="gh2-player-bar__resources">

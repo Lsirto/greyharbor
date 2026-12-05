@@ -121,6 +121,14 @@
 .gh2-player-bar__wins { display: inline-flex; gap: 4px; align-items: center; font-size: 11px; color: var(--gh2-silver-dim); }
 .gh2-player-bar__leader { color: var(--gh2-lamp); }
 .gh2-player-bar__pass { font-size: 10px; color: var(--gh2-danger); }
+.gh2-player-bar.is-first { border-left-color: var(--gh2-lamp); }
+.gh2-player-bar__first {
+  font-size: 10px;
+  color: var(--gh2-lamp);
+  border: 1px solid var(--gh2-lamp-dim);
+  border-radius: 3px;
+  padding: 1px 5px;
+}
 .gh2-player-bar__resources { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
 .gh2-pile {
   display: inline-flex;

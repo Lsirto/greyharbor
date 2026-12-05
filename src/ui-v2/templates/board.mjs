@@ -161,6 +161,7 @@ export function renderBoardMarkup(view, options = {}) {
           ${renderPlayerBar(foe, {
             role: '对手 · AI',
             current: data.current === 1 - pov,
+            first: data.firstPlayer === 1 - pov,
             passed: asArray(data.passed)[1 - pov] === true,
             handCount: foe.handCount,
             score: scoreFoe,
@@ -188,6 +189,7 @@ export function renderBoardMarkup(view, options = {}) {
           ${renderPlayerBar(me, {
             role: '你 · P' + pov,
             current: data.current === pov,
+            first: data.firstPlayer === pov,
             passed: asArray(data.passed)[pov] === true,
             handCount: me.handCount,
             score: scoreMe,
